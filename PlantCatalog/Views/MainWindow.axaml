@@ -1,0 +1,443 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PlantCatalog.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+        x:Class="PlantCatalog.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Каталог рослин - Entity Framework Core"
+        Width="1200" Height="700"
+        Background="White"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.Styles>
+        
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+        <Style Selector="NumericUpDown">
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        
+        
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="Button.danger">
+            <Setter Property="Background" Value="#D32F2F"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="#757575"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="#FAFAFA"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        
+        <Style Selector="TextBlock.header">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+        <Style Selector="DataGridCell">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*" Margin="10" Background="White">
+        
+        
+        <Border Grid.Row="0" Background="#E8F5E9" CornerRadius="8" Padding="20,15" Margin="5"
+                BorderBrush="#C8E6C9" BorderThickness="1">
+            <TextBlock Text="Каталог рослин" Classes="title" HorizontalAlignment="Center"/>
+        </Border>
+
+        
+        <Grid Grid.Row="1" ColumnDefinitions="300,*">
+            
+            
+            <Border Grid.Column="0" Classes="panel">
+                <ScrollViewer>
+                    <StackPanel Spacing="15">
+                        
+                        
+                        <TextBlock Text="Фільтри та пошук" Classes="header"/>
+                        
+                        
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Пошук:" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding SearchText}" 
+                                     Watermark="Введіть назву або опис..."
+                                     Height="35"/>
+                        </StackPanel>
+                        
+                        
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Категорія:" FontWeight="SemiBold"/>
+                            <ComboBox ItemsSource="{Binding Categories}"
+                                      SelectedItem="{Binding SelectedCategory}"
+                                      PlaceholderText="Всі категорії"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Рівень догляду:" FontWeight="SemiBold"/>
+                            <ComboBox ItemsSource="{Binding CareLevels}"
+                                      SelectedItem="{Binding SelectedCareLevel}"
+                                      PlaceholderText="Всі рівні"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Ціна (грн):" FontWeight="SemiBold"/>
+                            <Grid ColumnDefinitions="*,Auto,*">
+                                <NumericUpDown Grid.Column="0" 
+                                               Value="{Binding MinPrice}"
+                                               Minimum="0" FormatString="0"
+                                               Watermark="Від"/>
+                                <TextBlock Grid.Column="1" Text=" — " VerticalAlignment="Center"/>
+                                <NumericUpDown Grid.Column="2" 
+                                               Value="{Binding MaxPrice}"
+                                               Minimum="0" FormatString="0"
+                                               Watermark="До"/>
+                            </Grid>
+                        </StackPanel>
+                        
+                        
+                        <CheckBox IsChecked="{Binding ShowOnlyAvailable}">
+                            <TextBlock Text="Тільки в наявності"/>
+                        </CheckBox>
+                        
+                        
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Сортування:" FontWeight="SemiBold"/>
+                            <ComboBox ItemsSource="{Binding SortOptions}"
+                                      SelectedItem="{Binding SelectedSortOption}"
+                                      HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                        
+                        
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                            <Button Content="Застосувати" 
+                                    Command="{Binding ApplyFiltersCommand}"
+                                    Classes="primary"/>
+                            <Button Content="Скинути" 
+                                    Command="{Binding ClearFiltersCommand}"
+                                    Classes="secondary"/>
+                        </StackPanel>
+                        
+                        <Separator Margin="0,10"/>
+                        
+                        
+                        <TextBlock Text="Небезпечні операції" Classes="header" Foreground="#D32F2F"/>
+                        <Button Content="Видалити категорію"
+                                Command="{Binding DeleteCategoryCommand}"
+                                Classes="danger"
+                                ToolTip.Tip="Видаляє вибрану категорію і всі рослини в ній"
+                                IsEnabled="{Binding SelectedCategory, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                        
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            
+            
+            <Grid Grid.Column="1" RowDefinitions="*,Auto">
+                
+                
+                <Border Grid.Row="0" Classes="panel">
+                    <Grid RowDefinitions="Auto,*,Auto">
+                        
+                        
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+                            <TextBlock Text="Список рослин" Classes="header"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                                <Button Content="Додати" 
+                                        Command="{Binding ShowAddFormCommand}"
+                                        Classes="primary"/>
+                                <Button Content="Редагувати" 
+                                        Command="{Binding ShowEditFormCommand}"
+                                        Classes="secondary"
+                                        IsEnabled="{Binding SelectedPlant, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                                <Button Content="Видалити" 
+                                        Command="{Binding DeletePlantCommand}"
+                                        Classes="danger"
+                                        IsEnabled="{Binding SelectedPlant, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding Plants}"
+                                  SelectedItem="{Binding SelectedPlant}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  GridLinesVisibility="Horizontal"
+                                  BorderThickness="1"
+                                  BorderBrush="#E0E0E0"
+                                  Background="White"
+                                  Foreground="Black"
+                                  CornerRadius="4">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Назва" Binding="{Binding Name}" Width="150"/>
+                                <DataGridTextColumn Header="Наукова назва" Binding="{Binding ScientificName}" Width="150"/>
+                                <DataGridTextColumn Header="Категорія" Binding="{Binding Category.Name}" Width="120"/>
+                                <DataGridTextColumn Header="Догляд" Binding="{Binding CareLevel.Name}" Width="100"/>
+                                <DataGridTextColumn Header="Ціна" Binding="{Binding Price, StringFormat='{}{0:N2} грн'}" Width="100"/>
+                                <DataGridCheckBoxColumn Header="В наявності" Binding="{Binding IsAvailable}" Width="90"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        
+                        
+                        <Border Grid.Row="2" Margin="0,10,0,0" Padding="10" Background="#F5F5F5" CornerRadius="4"
+                                BorderBrush="#E0E0E0" BorderThickness="1">
+                            <Grid ColumnDefinitions="*,Auto,*">
+                                <TextBlock Grid.Column="0" 
+                                           Text="{Binding PaginationInfo}" 
+                                           VerticalAlignment="Center"
+                                           Foreground="Black"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5">
+                                    <Button Content="Перша" Command="{Binding FirstPageCommand}" Padding="10,5"/>
+                                    <Button Content="Назад" Command="{Binding PreviousPageCommand}" Padding="10,5"/>
+                                    <TextBlock Text="{Binding CurrentPage}" 
+                                               VerticalAlignment="Center" 
+                                               FontWeight="Bold"
+                                               Foreground="Black"
+                                               Margin="10,0"/>
+                                    <Button Content="Вперед" Command="{Binding NextPageCommand}" Padding="10,5"/>
+                                    <Button Content="Остання" Command="{Binding LastPageCommand}" Padding="10,5"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        
+                    </Grid>
+                </Border>
+                
+                
+                <Border Grid.Row="1" Classes="panel" 
+                        IsVisible="{Binding IsCreating}"
+                        Background="#E8F5E9"
+                        BorderBrush="#C8E6C9">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding EditFormTitle}" Classes="header" Foreground="#2E7D32"/>
+                        
+                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" 
+                              RowSpacing="10" ColumnSpacing="15">
+                            
+                            
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="3">
+                                <TextBlock Text="Назва:*" FontWeight="SemiBold"/>
+                                <TextBox Text="{Binding EditName}" Height="35"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="3">
+                                <TextBlock Text="Наукова назва:" FontWeight="SemiBold"/>
+                                <TextBox Text="{Binding EditScientificName}" Height="35"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="0" Grid.Column="2" Spacing="3">
+                                <TextBlock Text="Ціна (грн):" FontWeight="SemiBold"/>
+                                <NumericUpDown Value="{Binding EditPrice}" 
+                                               Minimum="0" FormatString="0.00" Height="35"/>
+                            </StackPanel>
+                            
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="3">
+                                <TextBlock Text="Категорія:*" FontWeight="SemiBold"/>
+                                <ComboBox ItemsSource="{Binding Categories}"
+                                          SelectedItem="{Binding EditCategory}"
+                                          HorizontalAlignment="Stretch">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="3">
+                                <TextBlock Text="Рівень догляду:*" FontWeight="SemiBold"/>
+                                <ComboBox ItemsSource="{Binding CareLevels}"
+                                          SelectedItem="{Binding EditCareLevel}"
+                                          HorizontalAlignment="Stretch">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="2" Spacing="3">
+                                <TextBlock Text="Опис:" FontWeight="SemiBold"/>
+                                <TextBox Text="{Binding EditDescription}" Height="35"/>
+                            </StackPanel>
+                            
+                            
+                            <CheckBox Grid.Row="2" Grid.Column="0" 
+                                      IsChecked="{Binding EditIsAvailable}">
+                                <TextBlock Text="В наявності"/>
+                            </CheckBox>
+                            
+                            <StackPanel Grid.Row="2" Grid.Column="2" 
+                                        Orientation="Horizontal" Spacing="10"
+                                        HorizontalAlignment="Right">
+                                <Button Content="Зберегти" 
+                                        Command="{Binding SavePlantCommand}"
+                                        Classes="primary"/>
+                                <Button Content="Скасувати" 
+                                        Command="{Binding CancelEditCommand}"
+                                        Classes="secondary"/>
+                            </StackPanel>
+                            
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                
+                
+                <Border Grid.Row="1" Classes="panel" 
+                        IsVisible="{Binding IsEditing}"
+                        Background="#FFF8E1"
+                        BorderBrush="#FFE082">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding EditFormTitle}" Classes="header" Foreground="#F57C00"/>
+                        
+                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" 
+                              RowSpacing="10" ColumnSpacing="15">
+                            
+                            
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="3">
+                                <TextBlock Text="Назва:*" FontWeight="SemiBold"/>
+                                <TextBox Text="{Binding EditName}" Height="35"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="3">
+                                <TextBlock Text="Наукова назва:" FontWeight="SemiBold"/>
+                                <TextBox Text="{Binding EditScientificName}" Height="35"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="0" Grid.Column="2" Spacing="3">
+                                <TextBlock Text="Ціна (грн):" FontWeight="SemiBold"/>
+                                <NumericUpDown Value="{Binding EditPrice}" 
+                                               Minimum="0" FormatString="0.00" Height="35"/>
+                            </StackPanel>
+                            
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="3">
+                                <TextBlock Text="Категорія:*" FontWeight="SemiBold"/>
+                                <ComboBox ItemsSource="{Binding Categories}"
+                                          SelectedItem="{Binding EditCategory}"
+                                          HorizontalAlignment="Stretch">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="3">
+                                <TextBlock Text="Рівень догляду:*" FontWeight="SemiBold"/>
+                                <ComboBox ItemsSource="{Binding CareLevels}"
+                                          SelectedItem="{Binding EditCareLevel}"
+                                          HorizontalAlignment="Stretch">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="2" Spacing="3">
+                                <TextBlock Text="Опис:" FontWeight="SemiBold"/>
+                                <TextBox Text="{Binding EditDescription}" Height="35"/>
+                            </StackPanel>
+                            
+                            
+                            <CheckBox Grid.Row="2" Grid.Column="0" 
+                                      IsChecked="{Binding EditIsAvailable}">
+                                <TextBlock Text="В наявності"/>
+                            </CheckBox>
+                            
+                            <StackPanel Grid.Row="2" Grid.Column="2" 
+                                        Orientation="Horizontal" Spacing="10"
+                                        HorizontalAlignment="Right">
+                                <Button Content="Зберегти" 
+                                        Command="{Binding SavePlantCommand}"
+                                        Classes="primary"/>
+                                <Button Content="Скасувати" 
+                                        Command="{Binding CancelEditCommand}"
+                                        Classes="secondary"/>
+                            </StackPanel>
+                            
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                
+            </Grid>
+            
+        </Grid>
+        
+
+        
+    </Grid>
+    
+</Window>
